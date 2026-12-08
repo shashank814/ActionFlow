@@ -1,0 +1,9 @@
+import { NavLink, useNavigate } from "react-router";
+import { LayoutDashboard, FolderKanban, ListTodo, LogOut, Zap, X } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+export default function Sidebar({ open, onClose }) {
+  const { user, logout } = useAuth(); const navigate = useNavigate();
+  const links = [{ label: "Overview", to: "/dashboard", icon: LayoutDashboard }, { label: "My plans", to: "/plans", icon: FolderKanban }, { label: "All tasks", to: "/tasks", icon: ListTodo }];
+  const initials = (user?.name || "U").split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+  return <>{open && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={onClose} />}<aside className={`sidebar ${open ? "sidebar-open" : ""}`}><div className="sidebar-brand"><div className="brand-mark"><Zap size={20} fill="currentColor" /></div><span>actionflow<span className="brand-period">.</span></span><button className="mobile-close icon-button" onClick={onClose} aria-label="Close menu"><X size={19} /></button></div><div className="workspace-label">WORKSPACE</div><nav className="sidebar-nav">{links.map(({ label, to, icon: Icon }) => <NavLink key={to} to={to} onClick={onClose} className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}><Icon size={18} /><span>{label}</span></NavLink>)}</nav><div className="sidebar-bottom"><div className="sidebar-tip"><div className="tip-icon"><Zap size={16} /></div><p>Make progress<br /><strong>one action at a time.</strong></p></div><button className="profile-row" onClick={() => { logout(); navigate("/login", { replace: true }); }}><div className="avatar">{initials}</div><div className="profile-copy"><strong>{user?.name || "Your account"}</strong><span>{user?.email || ""}</span></div><LogOut size={17} className="logout-icon" /></button></div></aside></>;
+}

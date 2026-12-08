@@ -1,0 +1,6 @@
+import { useState } from "react";
+import { Menu, Plus } from "lucide-react";
+import { useLocation, useNavigate } from "react-router";
+import Sidebar from "./Sidebar";
+const titles = { "/dashboard": "Overview", "/plans": "My plans", "/tasks": "All tasks", "/create-plan": "Create a plan" };
+export default function DashboardLayout({ children }) { const [menuOpen, setMenuOpen] = useState(false); const location = useLocation(); const navigate = useNavigate(); const title = location.pathname.startsWith("/plans/") ? "Plan details" : titles[location.pathname] || "Workspace"; return <div className="app-shell"><Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} /><div className="main-column"><header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={21} /></button><span className="topbar-title">{title}</span></div><button className="button button-primary button-small" onClick={() => navigate("/create-plan")}><Plus size={16} /> New plan</button></header><main className="page-content">{children}</main><footer className="app-footer">ActionFlow <span>·</span> Turn plans into progress.</footer></div></div>; }
